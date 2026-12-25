@@ -1,0 +1,40 @@
+# Requisitos - PrestamoVecino
+
+## 1. El Problema
+Cuando presto cosas pequeñas (cables, cargadores, libros, herramientas) a amigos o vecinos,
+se me olvida quién tiene qué y desde cuándo.
+
+## 2. Priorización MoSCoW
+(Es una técnica para no intentar hacerlo todo de una vez)
+
+- **Must (DEBE tener - obligatorio):**
+  1. Registrar un préstamo (qué objeto, a quién y en qué fecha).
+  2. Ver la lista de préstamos que aún no me han devuelto.
+  3. Marcar un préstamo como "DEVUELTO".
+  4. Tener un endpoint de salud (`/actuator/health`) para saber si la app está viva.
+
+- **Should (DEBERÍA tener - si nos alcanza el tiempo):**
+  1. Un filtro rápido para ver: Todos / Prestados / Devueltos.
+
+- **Won't (NO tendrá en esta versión):**
+  1. Inicio de sesión con contraseñas.
+  2. Notificaciones por WhatsApp o correo.
+  3. Múltiples usuarios o cobros.
+
+## 3. Criterios de Aceptación (Formato Dado / Cuando / Entonces)
+(Sirve para saber con exactitud cuándo una función está realmente terminada)
+
+- **CA-01 (Registrar préstamo):**
+  - Dado que estoy en la página principal,
+  - Cuando ingreso el objeto "Cargador USB-C", prestatario "Carlos" y pulso Guardar,
+  - Entonces el préstamo aparece en la lista con estado "PRESTADO" y la fecha de hoy.
+
+- **CA-02 (Marcar como devuelto):**
+  - Dado que existe un préstamo con estado "PRESTADO",
+  - Cuando pulso el botón "Marcar devuelto",
+  - Entonces su estado cambia a "DEVUELTO" y se guarda la fecha de devolución.
+
+- **CA-03 (No duplicar devolución):**
+  - Dado que un préstamo ya tiene estado "DEVUELTO",
+  - Cuando lo consulto en la lista,
+  - Entonces ya no debe mostrar el botón "Marcar devuelto".
