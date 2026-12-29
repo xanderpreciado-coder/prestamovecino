@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="lista" id="contenedor-lista" class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+            <tr>
+                <th>Objeto</th>
+                <th>Prestatario</th>
+                <th>Estado</th>
+                <th>Prestado</th>
+                <th>Devuelto</th>
+                <th class="text-end">Acción</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(prestamos)}">
+                <td colspan="6" class="text-center text-muted py-4">No hay préstamos para mostrar.</td>
+            </tr>
+            <tr th:each="p : ${prestamos}">
+                <td th:text="${p.objeto}"></td>
+                <td th:text="${p.prestatario}"></td>
+                <td>
+                    <span class="badge"
+                          th:classappend="${p.estado.name() == 'PRESTADO'} ? 'text-bg-warning' : 'text-bg-success'"
+                          th:text="${p.estado}"></span>
+                </td>
+                <td th:text="${p.fechaPrestamo}"></td>
+                <td th:text="${p.fechaDevolucion != null ? p.fechaDevolucion : '-'}"></td>
+                <td class="text-end">
+                    <button th:if="${p.estado.name() == 'PRESTADO'}"
+                            class="btn btn-sm btn-success"
+                            th:attr="hx-post=@{/prestamos/{id}/devolver(id=${p.id},estado=${estadoActual})}"
+                            hx-target="#contenedor-lista"
+                            hx-swap="outerHTML">
+                        Marcar devuelto
+                    </button>
+                    <span th:if="${p.estado.name() == 'DEVUELTO'}" class="text-muted small">Completado</span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>
