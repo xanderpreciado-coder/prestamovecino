@@ -25,4 +25,4 @@ jobs:
           cache-dependency-path: prestamovecino/prestamovecino/pom.xml
 
       - name: Ejecutar compilación y pruebas unitarias
-        run: ./mvnw -B test
+        run: bash ./mvnw -B test
